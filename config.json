@@ -1,0 +1,72 @@
+{
+  "version": "0.2.0",
+  "positioning": "비임상 웰니스 자기점검·회복 지원 도구 (진단/치료 기기 아님)",
+  "P_to_domain": {
+    "P0": "MT",
+    "P1": "EN",
+    "P2": "CN",
+    "P3": "MS",
+    "P4": "CG",
+    "P5": "EM",
+    "P6": "COMPOSITE"
+  },
+  "S_dose": {
+    "S0": {
+      "minutes": "1~3",
+      "structure": "관찰 1개",
+      "framing": "예방·자기점검"
+    },
+    "S1": {
+      "minutes": "1~3",
+      "structure": "단일 행동",
+      "framing": "초기 회복 습관"
+    },
+    "S2": {
+      "minutes": "3~5",
+      "structure": "루틴화·연속성",
+      "framing": "구조화 회복"
+    },
+    "S3": {
+      "minutes": "<=1",
+      "structure": "최소 요구+스킵 허용",
+      "framing": "안전 우선·무리 요구 금지"
+    }
+  },
+  "C_method": {
+    "C0": "중립 모듈 + 탐색용 EMA 1개",
+    "C1": "경계 긋기·마이크로 분리·부하 덜기 (감정노동 포함, moral_load 태그 우선)",
+    "C2": "연결·작은 성취·인정·통제감 경험",
+    "C3": "신체·수면·업무 분리 회복",
+    "C4": "상위 2개 방법 결합"
+  },
+  "C_measure_map": {
+    "C1": [
+      "업무량·시간압박",
+      "감정노동·도덕적 부담(moral_load)"
+    ],
+    "C2": [
+      "보상·인정 부족",
+      "관계·사회적 지지 부족",
+      "통제감·예측가능성 부족"
+    ],
+    "C3": [
+      "회복기회·업무 분리 부족"
+    ],
+    "C4": [
+      "상위 2개 프로필 동시"
+    ],
+    "C0": [
+      "명확한 피크 없음"
+    ]
+  },
+  "resolution_pseudocode": "resolve(S,P,C,shift,time,prefs): domain=P_to_domain[P]; if P6 -> pick top2 domains, 1 module each within S_dose, cap total time; pool=filter(domain, S in severity_bands, C in burden_affinity, shift_ok, duration<=time); if risk_flag: return SF-01; return rank(pool,prefs,completion,recency)[:k]",
+  "risk_priority": "위험 신호(고위험 EMA/급락/자기표현) 감지 시 일반 활동보다 SF-* 안전 모듈을 항상 우선 노출",
+  "privacy": "환자 이름·병동·사건 세부 등 개인정보 입력 금지. 활동은 업무 범주/자기 상태만 다룸.",
+  "evidence_levels": [
+    "논문기반원리",
+    "전문가자문필요",
+    "가설단계",
+    "안전정책"
+  ],
+  "disclaimer": "개별 마이크로 활동의 효과는 미검증. 근거수준 필드는 원리의 출처이지 활동 효과의 입증이 아님."
+}

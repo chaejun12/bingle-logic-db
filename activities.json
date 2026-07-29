@@ -1,0 +1,638 @@
+{
+  "version": "0.2.0",
+  "count": 24,
+  "activities": [
+    {
+      "id": "RA-MT-01",
+      "name": "상태 스캔 + 좋았던 순간",
+      "domain": "MT",
+      "target_symptom": "P0",
+      "burden_affinity": [
+        "C0"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY",
+        "OFF"
+      ],
+      "duration_min": 3,
+      "method": "5개 증상영역 슬라이더로 셀프 체크 후 오늘 괜찮았던 순간 1줄 기록(개인정보 제외)",
+      "completion_criteria": "슬라이더 제출 + 메모 1줄",
+      "ema_pre": "지금 전반 컨디션 0~4",
+      "ema_post": "기록 후 조금 정리된 느낌 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "-",
+      "user_facing_label": "상태 스캔 + 좋았던 순간"
+    },
+    {
+      "id": "RA-MT-02",
+      "name": "주간 예방 체크인",
+      "domain": "MT",
+      "target_symptom": "P0",
+      "burden_affinity": [
+        "C0"
+      ],
+      "severity_bands": [
+        "S0"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 2,
+      "method": "주 1회 5영역 간이 체크 + 다음 주 회복 의도 1개 선택",
+      "completion_criteria": "체크+의도 선택",
+      "ema_pre": "이번 주 컨디션 0~4",
+      "ema_post": "다음 주 준비된 느낌 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "-",
+      "user_facing_label": "주간 예방 체크인"
+    },
+    {
+      "id": "RA-EN-01",
+      "name": "나이트 회복 앵커 낮잠",
+      "domain": "EN",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3",
+        "C1"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_N",
+        "CONSECUTIVE",
+        "OFF_FIRST"
+      ],
+      "duration_min": 20,
+      "method": "귀가 후 지정 시간창에 20분 알람·빛 차단, 낮잠 후 '일어남' 탭",
+      "completion_criteria": "'일어남' 탭 또는 20분 경과 자동 완료",
+      "ema_pre": "지금 몸의 피로 0~4",
+      "ema_post": "낮잠 후 몸이 가벼워짐 0~4",
+      "not_recommended": "다음 야간 시작 4시간 이내 / 불면 심화 보고 시",
+      "evidence_level": "논문기반원리(전문가자문필요)",
+      "safety_note": "심한 피로·무기력 2주 이상 지속 시 안내 카드 연결",
+      "user_facing_label": "나이트 회복 앵커 낮잠"
+    },
+    {
+      "id": "RA-EN-02",
+      "name": "3분 하체 이완·호흡",
+      "domain": "EN",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT",
+        "OFF"
+      ],
+      "duration_min": 3,
+      "method": "앉거나 누워 하체 힘 풀고 4-6 호흡 8회 + 종아리 가볍게 이완",
+      "completion_criteria": "타이머 종료",
+      "ema_pre": "지금 몸의 긴장 0~4",
+      "ema_post": "이완 후 긴장 0~4",
+      "not_recommended": "어지럼·통증 시 중단",
+      "evidence_level": "논문기반원리(전문가자문필요)",
+      "safety_note": "통증 지속 시 활동 중단 안내",
+      "user_facing_label": "3분 하체 이완·호흡"
+    },
+    {
+      "id": "RA-EN-03",
+      "name": "업무 분리 신호 루틴",
+      "domain": "EN",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT"
+      ],
+      "duration_min": 5,
+      "method": "퇴근 트리거 행동(손 씻기 등) 후 '오늘 근무 닫기' 1문장, 업무 알림 무음 전환",
+      "completion_criteria": "'닫기' 문장 제출",
+      "ema_pre": "퇴근 후에도 일 생각 정도 0~4",
+      "ema_post": "루틴 후 일과 분리된 느낌 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "논문기반원리(심리적 분리)",
+      "safety_note": "-",
+      "user_facing_label": "업무 분리 신호 루틴"
+    },
+    {
+      "id": "RA-EN-04",
+      "name": "1분 최소 회복",
+      "domain": "EN",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3",
+        "C4"
+      ],
+      "severity_bands": [
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 1,
+      "method": "앉아서 4-6 호흡 6회만. 힘들면 스킵 허용",
+      "completion_criteria": "호흡 타이머 종료",
+      "ema_pre": "지금 기력 0~4",
+      "ema_post": "조금이라도 나아짐 0~4",
+      "not_recommended": "없음(강제 금지)",
+      "evidence_level": "가설단계",
+      "safety_note": "무기력 심하면 강제하지 않고 스킵 허용, 지속 시 안내 카드",
+      "user_facing_label": "1분 최소 회복"
+    },
+    {
+      "id": "RA-CN-01",
+      "name": "좋았던 상호작용 1가지",
+      "domain": "CN",
+      "target_symptom": "P2",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT",
+        "OFF"
+      ],
+      "duration_min": 3,
+      "method": "오늘 사람과의 괜찮았던 순간 1개를 1문장으로(이름·병동 입력 불가)",
+      "completion_criteria": "문장 제출",
+      "ema_pre": "오늘 사람들과의 연결감 0~4",
+      "ema_post": "떠올린 후 연결감 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계(행동활성화·의미회복)",
+      "safety_note": "환자 개인정보 입력 차단 UX 필수",
+      "user_facing_label": "좋았던 상호작용 1가지"
+    },
+    {
+      "id": "RA-CN-02",
+      "name": "오늘 일의 의미 1문장",
+      "domain": "CN",
+      "target_symptom": "P2",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT",
+        "OFF"
+      ],
+      "duration_min": 3,
+      "method": "오늘 한 일 중 누군가에게 도움이 된 지점 1개를 1문장으로",
+      "completion_criteria": "문장 제출",
+      "ema_pre": "일이 의미 있게 느껴짐 0~4",
+      "ema_post": "기록 후 의미감 0~4",
+      "not_recommended": "냉소 심할 때 강요 금지",
+      "evidence_level": "가설단계",
+      "safety_note": "-",
+      "user_facing_label": "오늘 일의 의미 1문장"
+    },
+    {
+      "id": "RA-CN-03",
+      "name": "소소한 연결 행동 1개",
+      "domain": "CN",
+      "target_symptom": "P2",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 5,
+      "method": "오랜만인 사람에게 안부 한 줄 보내기 또는 짧은 인사 1회(선택)",
+      "completion_criteria": "행동 완료 체크",
+      "ema_pre": "사회적 연결 욕구 0~4",
+      "ema_post": "행동 후 기분 0~4",
+      "not_recommended": "관계 부담 큰 상태면 비추천",
+      "evidence_level": "가설단계",
+      "safety_note": "강요하지 않음, 건너뛰기 가능",
+      "user_facing_label": "소소한 연결 행동 1개"
+    },
+    {
+      "id": "RA-CN-04",
+      "name": "1분 연결 떠올리기",
+      "domain": "CN",
+      "target_symptom": "P2",
+      "burden_affinity": [
+        "C2",
+        "C4"
+      ],
+      "severity_bands": [
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 1,
+      "method": "나를 아끼는 사람 1명을 1분간 떠올리기",
+      "completion_criteria": "타이머 종료",
+      "ema_pre": "지금 고립감 0~4",
+      "ema_post": "떠올린 후 고립감 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "고립감 강하면 지지 자원 안내(SF-02) 연결",
+      "user_facing_label": "1분 연결 떠올리기"
+    },
+    {
+      "id": "RA-MS-01",
+      "name": "오늘 해낸 작은 일 1개",
+      "domain": "MS",
+      "target_symptom": "P3",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT",
+        "OFF"
+      ],
+      "duration_min": 3,
+      "method": "오늘 완료한 작은 일 1개를 적고 '해냈다' 체크",
+      "completion_criteria": "기록+체크",
+      "ema_pre": "오늘 해낸 감각 0~4",
+      "ema_post": "기록 후 해낸 감각 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계(성취경험)",
+      "safety_note": "-",
+      "user_facing_label": "오늘 해낸 작은 일 1개"
+    },
+    {
+      "id": "RA-MS-02",
+      "name": "통제 가능/불가능 나누기",
+      "domain": "MS",
+      "target_symptom": "P3",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF",
+        "AFTER_SHIFT"
+      ],
+      "duration_min": 4,
+      "method": "지금 신경 쓰이는 것을 '내가 바꿀 수 있는 것/없는 것'으로 2칸 분류",
+      "completion_criteria": "2칸 각 1개 이상 입력",
+      "ema_pre": "통제감 0~4",
+      "ema_post": "정리 후 통제감 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "논문기반원리(통제 평가)",
+      "safety_note": "-",
+      "user_facing_label": "통제 가능/불가능 나누기"
+    },
+    {
+      "id": "RA-MS-03",
+      "name": "다음 근무 대비 1가지 준비",
+      "domain": "MS",
+      "target_symptom": "P3",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "BEFORE_SHIFT",
+        "OFF"
+      ],
+      "duration_min": 4,
+      "method": "다음 근무에서 조금 수월하게 할 준비 1가지 정하고 메모(업무 범주만)",
+      "completion_criteria": "준비 1항목 입력",
+      "ema_pre": "다음 근무 자신감 0~4",
+      "ema_post": "준비 후 자신감 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "환자정보 대신 업무 범주만",
+      "user_facing_label": "다음 근무 대비 1가지 준비"
+    },
+    {
+      "id": "RA-MS-04",
+      "name": "1분 '해낸 것' 1개",
+      "domain": "MS",
+      "target_symptom": "P3",
+      "burden_affinity": [
+        "C2",
+        "C4"
+      ],
+      "severity_bands": [
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 1,
+      "method": "오늘 버텨낸 것/해낸 것 아주 작은 것 1개 떠올리기",
+      "completion_criteria": "타이머 종료",
+      "ema_pre": "지금 무력감 0~4",
+      "ema_post": "떠올린 후 무력감 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "자기비난 표현 감지 시 톤 완화 + 안내",
+      "user_facing_label": "1분 '해낸 것' 1개"
+    },
+    {
+      "id": "RA-CG-01",
+      "name": "근무 전 3항목 오프로딩",
+      "domain": "CG",
+      "target_symptom": "P4",
+      "burden_affinity": [
+        "C1"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "BEFORE_SHIFT"
+      ],
+      "duration_min": 2,
+      "method": "신경 쓰이는 3가지를 체크리스트로 옮겨 적어 인지부하 이전(업무 범주만)",
+      "completion_criteria": "3항목 입력",
+      "ema_pre": "머릿속 복잡함 0~4",
+      "ema_post": "적은 후 복잡함 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "논문기반원리(인지 오프로딩)",
+      "safety_note": "환자정보 대신 범주만",
+      "user_facing_label": "근무 전 3항목 오프로딩"
+    },
+    {
+      "id": "RA-CG-02",
+      "name": "근무 후 열린 고리 닫기",
+      "domain": "CG",
+      "target_symptom": "P4",
+      "burden_affinity": [
+        "C1",
+        "C3"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT"
+      ],
+      "duration_min": 3,
+      "method": "끝나지 않은 채 신경 쓰이는 일을 적고 '내일 처리'로 표시해 마음에서 내려놓기",
+      "completion_criteria": "1개 이상 기록+표시",
+      "ema_pre": "미해결 부담 0~4",
+      "ema_post": "기록 후 부담 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "논문기반원리(미완결 인지부하)",
+      "safety_note": "-",
+      "user_facing_label": "근무 후 열린 고리 닫기"
+    },
+    {
+      "id": "RA-CG-03",
+      "name": "단일 과제 집중창",
+      "domain": "CG",
+      "target_symptom": "P4",
+      "burden_affinity": [
+        "C1"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 5,
+      "method": "알림 차단 5분간 한 가지 일만 하기(멀티태스킹 중단)",
+      "completion_criteria": "5분 타이머 종료",
+      "ema_pre": "산만함 0~4",
+      "ema_post": "집중창 후 산만함 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "-",
+      "user_facing_label": "단일 과제 집중창"
+    },
+    {
+      "id": "RA-CG-04",
+      "name": "1항목만 정리",
+      "domain": "CG",
+      "target_symptom": "P4",
+      "burden_affinity": [
+        "C1",
+        "C4"
+      ],
+      "severity_bands": [
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 1,
+      "method": "가장 신경 쓰이는 1가지만 적고 나머지는 오늘 안 봐도 된다고 표시",
+      "completion_criteria": "1항목 입력",
+      "ema_pre": "머릿속 과부하 0~4",
+      "ema_post": "적은 후 과부하 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "가설단계",
+      "safety_note": "무리한 정리 요구 금지",
+      "user_facing_label": "1항목만 정리"
+    },
+    {
+      "id": "RA-EM-01",
+      "name": "감정 라벨링 1문장",
+      "domain": "EM",
+      "target_symptom": "P5",
+      "burden_affinity": [
+        "C1"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "moral_load": true,
+      "shift_conditions": [
+        "AFTER_SHIFT",
+        "AFTER_EVENT"
+      ],
+      "duration_min": 1,
+      "method": "지금 감정 단어를 고르고 '나는 지금 ○○하다' 1문장",
+      "completion_criteria": "감정어 선택+제출",
+      "ema_pre": "감정 강도 0~4",
+      "ema_post": "명명 후 강도 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "논문기반원리(정서 명명)",
+      "safety_note": "강한 고통 표현 시 안전 카드(SF-01) 연결",
+      "user_facing_label": "감정 라벨링 1문장"
+    },
+    {
+      "id": "RA-EM-02",
+      "name": "4-6 긴장 완화 호흡",
+      "domain": "EM",
+      "target_symptom": "P5",
+      "burden_affinity": [
+        "C1"
+      ],
+      "severity_bands": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 2,
+      "method": "4초 들숨·6초 날숨 10회, 어깨 힘 빼기",
+      "completion_criteria": "호흡 타이머 종료",
+      "ema_pre": "지금 긴장 0~4",
+      "ema_post": "호흡 후 긴장 0~4",
+      "not_recommended": "어지럼 시 중단",
+      "evidence_level": "논문기반원리(느린 호흡)",
+      "safety_note": "어지럼 지속 시 중단 안내",
+      "user_facing_label": "4-6 긴장 완화 호흡"
+    },
+    {
+      "id": "RA-EM-03",
+      "name": "감정 사건 거리두기 기록",
+      "domain": "EM",
+      "target_symptom": "P5",
+      "burden_affinity": [
+        "C1"
+      ],
+      "severity_bands": [
+        "S2"
+      ],
+      "moral_load": true,
+      "shift_conditions": [
+        "AFTER_EVENT",
+        "OFF"
+      ],
+      "duration_min": 4,
+      "method": "오늘 힘들었던 순간을 '그때 상황/내 감정/지금의 나' 3칸으로 짧게 분리 기록(개인정보 제외)",
+      "completion_criteria": "3칸 각 1줄",
+      "ema_pre": "사건이 남아있는 정도 0~4",
+      "ema_post": "기록 후 정도 0~4",
+      "not_recommended": "급성 위기·플래시백 시 비추천",
+      "evidence_level": "가설단계",
+      "safety_note": "도덕적 부담·트라우마 신호 시 SF-02 지지 자원 안내",
+      "user_facing_label": "감정 사건 거리두기 기록"
+    },
+    {
+      "id": "RA-EM-04",
+      "name": "1분 안정 호흡",
+      "domain": "EM",
+      "target_symptom": "P5",
+      "burden_affinity": [
+        "C1",
+        "C4"
+      ],
+      "severity_bands": [
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 1,
+      "method": "4-6 호흡 6회만, 다른 요구 없음",
+      "completion_criteria": "타이머 종료",
+      "ema_pre": "지금 동요 0~4",
+      "ema_post": "호흡 후 동요 0~4",
+      "not_recommended": "없음",
+      "evidence_level": "논문기반원리",
+      "safety_note": "심한 동요 지속 시 안전 카드 연결",
+      "user_facing_label": "1분 안정 호흡"
+    },
+    {
+      "id": "RA-SF-01",
+      "name": "안전 안내 카드",
+      "domain": "SF",
+      "target_symptom": "CROSS",
+      "burden_affinity": [
+        "ALL"
+      ],
+      "severity_bands": [
+        "S3",
+        "RISK"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 0,
+      "method": "일반 활동 대신 노출: 지금 많이 힘든 상태일 수 있다는 안내 + 전문적 도움 연결 옵션 제시",
+      "completion_criteria": "카드 확인",
+      "ema_pre": "(측정 안 함)",
+      "ema_post": "(측정 안 함)",
+      "not_recommended": "-",
+      "evidence_level": "안전정책",
+      "safety_note": "위기 신호 시 일반 활동보다 항상 최우선 노출. 단독 위기 판단은 하지 않음",
+      "user_facing_label": "안전 안내 카드"
+    },
+    {
+      "id": "RA-SF-02",
+      "name": "지지 자원 연결 안내",
+      "domain": "SF",
+      "target_symptom": "CROSS",
+      "burden_affinity": [
+        "ALL"
+      ],
+      "severity_bands": [
+        "S3",
+        "RISK"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 0,
+      "method": "이용 가능한 지지·상담·전문 도움 자원 목록을 제시하고 연결을 돕는 안내",
+      "completion_criteria": "자원 목록 확인",
+      "ema_pre": "(측정 안 함)",
+      "ema_post": "(측정 안 함)",
+      "not_recommended": "-",
+      "evidence_level": "안전정책",
+      "safety_note": "특정 기관 효과·비밀보장을 단정하지 않고 선택지를 안내",
+      "user_facing_label": "지지 자원 연결 안내"
+    }
+  ]
+}
