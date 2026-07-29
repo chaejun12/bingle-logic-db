@@ -1,0 +1,61 @@
+{
+  "version": "0.3.0",
+  "note": "모든 DOI는 웹 검색으로 확인함. evidence_level은 원리의 근거 수준이지 개별 활동 효과의 입증이 아님.",
+  "references": [
+    {
+      "key": "JDR",
+      "authors": "Bakker, A. B., & Demerouti, E.",
+      "year": 2017,
+      "title": "Job Demands–Resources theory: Taking stock and looking forward",
+      "source": "Journal of Occupational Health Psychology, 22(3), 273-285",
+      "doi": "10.1037/ocp0000056",
+      "used_for": "C1/C2 부담요인 매핑(수요-자원), CN/MS/CG 자원 활성화 활동의 이론적 근거"
+    },
+    {
+      "key": "DETACH",
+      "authors": "Sonnentag, S., & Fritz, C.",
+      "year": 2007,
+      "title": "The Recovery Experience Questionnaire",
+      "source": "Journal of Occupational Health Psychology, 12(3), 204-221",
+      "doi": "10.1037/1076-8998.12.3.204",
+      "used_for": "심리적 분리/이완/mastery/control 회복경험 → EN 분리루틴, MS 성취·통제, EM 이완"
+    },
+    {
+      "key": "AFFECT",
+      "authors": "Lieberman, M. D., et al.",
+      "year": 2007,
+      "title": "Putting feelings into words: Affect labeling disrupts amygdala activity",
+      "source": "Psychological Science, 18(5), 421-428",
+      "doi": "10.1111/j.1467-9280.2007.01916.x",
+      "used_for": "EM 감정 라벨링/거리두기 기록의 정서 명명 근거"
+    },
+    {
+      "key": "NAP_NIGHT",
+      "authors": "(simulated night-shift nap study)",
+      "year": 2023,
+      "title": "20-min nap during night shift mitigates sleepiness without sleep inertia",
+      "source": "PubMed",
+      "doi": "PMID:36703614",
+      "used_for": "EN 낮잠(짧은 낮잠, 수면관성 회피)"
+    },
+    {
+      "key": "NAP_NURSE",
+      "authors": "van Woerkom et al.",
+      "year": 2021,
+      "title": "Quasi-experimental study of naps and therapy glasses on nurses' fatigue",
+      "source": "Journal of Nursing Management, 29",
+      "doi": "10.1111/jonm.13172",
+      "used_for": "EN 낮잠(간호사 맥락, 20분≈수면10분 수면관성 예방). 단, 야간 누적피로엔 장시간 낮잠 유리하다는 상반 근거 병기"
+    },
+    {
+      "key": "EMA",
+      "authors": "Shiffman, S., Stone, A. A., & Hufford, M. R.",
+      "year": 2008,
+      "title": "Ecological momentary assessment",
+      "source": "Annual Review of Clinical Psychology, 4, 1-32",
+      "doi": "10.1146/annurev.clinpsy.3.022806.091415",
+      "used_for": "EMA 계층 전체(설계·reactivity·compliance·결측)"
+    }
+  ],
+  "not_copied": "MBI(Maslach), BAT(Schaufeli et al., 2020)는 증상영역 개념 참조용이며 문항은 복제하지 않음(라이선스)."
+}

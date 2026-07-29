@@ -1,0 +1,67 @@
+{
+  "version": "0.3.0",
+  "principle": "EMA(생태순간평가)는 회복 활동 도메인(MT/EN/CN/...)과 다른 층위다. 특정 도메인에 종속되지 않으며 S0~S3 전 구간·전 도메인에 공통으로 적용되는 독립 측정 계층이다. MT(P0 유지)는 '활동의 종류'이고, EMA는 '모든 활동에 붙는 측정'이다.",
+  "not_a_domain": "EMA는 활동 도메인이 아님. activities.json의 domain 필드에 EMA를 쓰지 않는다. 대신 각 활동의 ema_pre/ema_post + 아래 트리거가 EMA 계층을 구성한다.",
+  "applies_to_all_bands": [
+    "S0",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "applies_to_all_domains": [
+    "MT",
+    "EN",
+    "CN",
+    "MS",
+    "CG",
+    "EM",
+    "SF"
+  ],
+  "ema_types": [
+    {
+      "type": "activity_pre_post",
+      "desc": "활동 전/후 각 1문항(activities.json의 ema_pre/ema_post). 효과 확인용.",
+      "when": "활동 시작/완료 시"
+    },
+    {
+      "type": "time_based",
+      "desc": "근무 시작·종료 등 시점 기반 1~2문항",
+      "when": "근무 시작/종료 이벤트",
+      "example": "지금 기력 0~4 / 지금 긴장 0~4"
+    },
+    {
+      "type": "signal_based",
+      "desc": "무작위 신호 기반 순간 상태 1문항",
+      "when": "OFF/휴게 중 임의 시점, 근무 중 미노출",
+      "example": "지금 컨디션 0~4"
+    },
+    {
+      "type": "event_based",
+      "desc": "힘든 사건 보고 후 1~2문항",
+      "when": "사용자가 사건 태그 시",
+      "example": "지금 감정 강도 0~4"
+    }
+  ],
+  "design_rules": {
+    "items_per_prompt": "1~3문항, 10~20초 내 응답",
+    "during_shift": "근무 중에는 신호기반 EMA 미노출(응답 어려움). 미응답에 불이익 없음.",
+    "missing_data": "미응답은 결측으로 처리하고 벌점 없음. 결측이 많으면 신뢰도 낮춤(데이터충분도 플래그).",
+    "no_repeat": "동일 문항 연속 반복 방지(최근 노출 문항 회피).",
+    "reactivity_note": "EMA 자기관찰 자체가 행동에 소폭 영향(reactivity)을 줄 수 있음. 근거: Shiffman et al.(2008)."
+  },
+  "scoring_separation": {
+    "principle": "순간 상태 점수(EMA)와 장기 번아웃 수준(초기검사)은 분리 저장한다. EMA는 초기 점수를 직접 덮어쓰지 않는다.",
+    "layers": [
+      "초기 기준점",
+      "순간 상태 점수(EMA)",
+      "주간 상태 추정치",
+      "장기 변화 추세"
+    ],
+    "smoothing": "순간값 급변 완화는 이동평균/지수가중이동평균 등으로 별도 처리(점수변화 알고리즘 섹션에서 확정 예정)."
+  },
+  "high_risk_handling": "고위험 EMA 응답 감지 시 일반 활동보다 SF-01/SF-02 안전 모듈을 최우선 노출. AI 단독 위기 판단 금지, 사전 정의된 안내만.",
+  "evidence": {
+    "cite": "Shiffman, S., Stone, A. A., & Hufford, M. R. (2008). Ecological momentary assessment. Annual Review of Clinical Psychology, 4, 1-32.",
+    "doi": "10.1146/annurev.clinpsy.3.022806.091415"
+  }
+}

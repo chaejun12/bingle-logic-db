@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빙글 회복 활동 DB · Recovery Activity Library</title>
+<meta name="description" content="교대근무 종사자를 위한 비임상 웰니스 회복 활동 데이터베이스. S(정도)×P(증상)×C(부담) 3축 조합 모델, 회복 활동 24종, EMA 측정 계층, 검증된 근거 6종을 탐색·시뮬레이션할 수 있는 문서 사이트.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="빙글 회복 활동 DB · Recovery Activity Library">
+<meta property="og:description" content="S×P×C 3축 조합 모델과 회복 활동 24종을 직접 조합해 보는 로직 DB 익스플로러.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232a78d6'/><circle cx='16' cy='16' r='7' fill='none' stroke='white' stroke-width='2.5'/><circle cx='16' cy='16' r='2' fill='white'/></svg>">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <div class="nav__brand"><b>빙글 로직 DB</b> <span id="verBadge" class="sr-only"></span></div>
+    <nav class="nav__links" aria-label="섹션 바로가기">
+      <a href="#model">3축 모델</a>
+      <a href="#simulator">추천 시뮬레이터</a>
+      <a href="#groups">28그룹 지도</a>
+      <a href="#library">활동 24종</a>
+      <a href="#coverage">커버리지</a>
+      <a href="#ema">EMA 계층</a>
+      <a href="#evidence">근거</a>
+      <a href="#safety">안전·개인정보</a>
+      <a href="#data">데이터</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="밝은/어두운 테마 전환" title="테마 전환">◐</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── hero ─────────────────────────────────────────────────── -->
+  <section class="wrap hero">
+    <span class="hero__tag" id="heroTag">v0.3.0 · 검토용</span>
+    <h1>빙글 회복 활동 DB</h1>
+    <p class="hero__sub" id="heroSub"></p>
+    <div class="hero__acts">
+      <a class="btn btn--primary" href="#simulator">추천 시뮬레이터 열기</a>
+      <a class="btn" href="#library">활동 24종 보기</a>
+      <a class="btn" href="https://github.com/chaejun12/bingle-logic-db" target="_blank" rel="noopener">GitHub 저장소</a>
+    </div>
+
+    <div class="notice notice--critical">
+      <span class="notice__icon" aria-hidden="true">⚠</span>
+      <div class="notice__body">
+        <strong>번아웃 진단·치료 기기가 아닙니다.</strong>
+        비임상 웰니스 자기점검·회복 지원용 데이터이며, 전문가 내용타당도 검증 전 단계입니다.
+        <span id="disclaimerLine"></span>
+        위기 상황에서는 이 데이터가 아니라 전문적 도움을 먼저 찾아 주세요.
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis" style="margin-top:16px"></div>
+  </section>
+
+  <!-- ── 3축 모델 ──────────────────────────────────────────────── -->
+  <section class="sec" id="model">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Model</div>
+        <h2>3축 조합 모델 — S × P × C</h2>
+        <p>사람을 하나의 유형으로 규정하지 않고, <b>얼마나(S) · 무엇이(P) · 왜(C)</b> 세 축을 조합해 그때그때의 상태에 맞는 회복 활동을 고릅니다. 각 축은 활동을 고르는 서로 다른 질문에 답합니다.</p>
+      </div>
+      <div class="axes" id="axes"></div>
+
+      <div class="callout callout--info" style="margin-top:16px">
+        <b>해석 규칙</b> — S는 개입의 <b>강도·용량</b>을 정합니다. S3는 강도를 올리는 구간이 아니라 <b>요구를 낮추고 안전을 우선</b>하는 구간입니다.
+        P는 <b>회복 목표 도메인</b>을, C는 <b>방법·프레이밍</b>을 정합니다. P6(복합)은 상위 2개 도메인에서 각 1개씩, 총 소요시간에 상한을 둡니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 시뮬레이터 ────────────────────────────────────────────── -->
+  <section class="sec" id="simulator">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Interactive</div>
+        <h2>회복 활동 추천 시뮬레이터</h2>
+        <p><code>config.json</code>의 <code>resolution_pseudocode</code>를 그대로 실행합니다. 상태를 조합하면 어떤 활동이 왜 남고 왜 빠졌는지 필터 단계별 통과 수까지 보여 줍니다.</p>
+      </div>
+
+      <div class="sim">
+        <form class="panel panel--sticky" id="simForm" aria-label="상태 입력">
+          <div class="field">
+            <div class="field__l"><label for="selS">S · 정도(개입 강도)</label></div>
+            <div class="seg" id="segS" role="group" aria-label="정도 S 선택"></div>
+            <input type="hidden" id="selS" value="S1">
+            <p class="field__l" style="margin:8px 0 0"><em id="sDose"></em></p>
+          </div>
+
+          <div class="field">
+            <div class="field__l"><label for="selP">P · 증상(회복 목표 도메인)</label></div>
+            <select id="selP"></select>
+          </div>
+
+          <div class="field hidden" id="p6Field">
+            <div class="field__l"><label for="selP6a">P6 복합 — 상위 2개 도메인</label></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <select id="selP6a" aria-label="복합 도메인 1"></select>
+              <select id="selP6b" aria-label="복합 도메인 2"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__l"><label for="selC">C · 부담(방법·프레이밍)</label></div>
+            <select id="selC"></select>
+            <p class="field__l" style="margin:8px 0 0"><em id="cMeasure"></em></p>
+          </div>
+
+          <div class="field">
+            <div class="field__l"><label for="selShift">근무 상황</label></div>
+            <select id="selShift"></select>
+          </div>
+
+          <div class="field">
+            <div class="field__l"><label for="selTime">가용 시간</label><em><span id="timeVal">5</span>분 이하</em></div>
+            <input type="range" id="selTime" min="1" max="20" step="1" value="5">
+          </div>
+
+          <div class="field">
+            <label class="check"><input type="checkbox" id="riskFlag"> 위험 신호 감지됨 (risk_flag)</label>
+            <p class="field__l" style="margin:6px 0 0"><em>켜면 일반 활동 대신 SF 안전 모듈이 최우선 노출됩니다.</em></p>
+          </div>
+
+          <button class="btn" type="reset" id="resetBtn" style="width:100%">기본값으로 되돌리기</button>
+        </form>
+
+        <div>
+          <div class="sim__group" id="simGroup"></div>
+          <div class="acts" id="simResults"></div>
+          <details class="trace" id="simTrace">
+            <summary>해석 과정 보기 — 필터 단계별 통과 수</summary>
+            <ol id="traceList"></ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 28그룹 ───────────────────────────────────────────────── -->
+  <section class="sec" id="groups">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Map</div>
+        <h2>정도(S) × 증상(P) 28그룹 지도</h2>
+        <p>칸을 누르면 해당 조합이 시뮬레이터에 적용됩니다. 표시 문구(<code>user_message</code>)는 사람을 유형으로 규정하지 않는 표현을 사용하고, 내부 이름(<code>internal_name</code>)은 알고리즘용입니다.</p>
+      </div>
+      <div class="gridmap" id="gridmap"></div>
+      <div class="legend" id="gridLegend"></div>
+    </div>
+  </section>
+
+  <!-- ── 활동 라이브러리 ───────────────────────────────────────── -->
+  <section class="sec" id="library">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Library</div>
+        <h2>회복 활동 모듈 24종</h2>
+        <p>그룹마다 전용 활동을 만들지 않고, 하나의 모듈 라이브러리를 3축 조건으로 조합해 씁니다. 카드를 누르면 방법·완료 기준·EMA 문항·근거·앱 적용·안전 노트를 모두 볼 수 있습니다.</p>
+      </div>
+
+      <div class="filters">
+        <div class="grow"><label class="sr-only" for="q">활동 검색</label>
+          <input type="search" id="q" placeholder="이름·방법·기대효과 검색"></div>
+        <label class="sr-only" for="fDomain">도메인</label>
+        <select id="fDomain" style="width:auto"></select>
+        <label class="sr-only" for="fBand">정도</label>
+        <select id="fBand" style="width:auto"></select>
+        <label class="sr-only" for="fBurden">부담</label>
+        <select id="fBurden" style="width:auto"></select>
+        <div class="togglebar" role="group" aria-label="보기 전환">
+          <button type="button" id="viewCards" aria-pressed="true">카드</button>
+          <button type="button" id="viewTable" aria-pressed="false">표</button>
+        </div>
+        <span class="result-count" id="libCount" role="status"></span>
+      </div>
+
+      <div class="acts" id="libCards"></div>
+      <div class="tablewrap hidden" id="libTableWrap">
+        <table id="libTable">
+          <caption>회복 활동 모듈 — 표 보기 (색에 의존하지 않는 동등한 데이터)</caption>
+          <thead><tr>
+            <th scope="col">ID</th><th scope="col">이름</th><th scope="col">도메인</th>
+            <th scope="col">P</th><th scope="col">C</th><th scope="col">S 구간</th>
+            <th scope="col">분</th><th scope="col">근무 조건</th><th scope="col">근거수준</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 커버리지 ─────────────────────────────────────────────── -->
+  <section class="sec" id="coverage">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Coverage</div>
+        <h2>설계 커버리지</h2>
+        <p>도메인 × 정도(S) 구간별로 몇 개의 활동이 존재하는지, 근거 수준은 어떻게 분포하는지 봅니다. 빈 칸은 아직 활동이 없는 조합입니다.</p>
+      </div>
+
+      <div class="cards2" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+        <div class="card">
+          <h3 style="font-size:15px">도메인 × S 구간 활동 수</h3>
+          <p class="mini__d" style="margin-bottom:14px">진할수록 활동이 많습니다. SF(안전)는 S3·RISK 전용입니다.</p>
+          <div class="heat" id="heat"></div>
+          <div class="legend" id="heatLegend"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px">근거 수준 분포</h3>
+          <p class="mini__d" style="margin-bottom:16px">근거 수준은 <b>원리의 출처</b>이지 개별 활동 효과의 입증이 아닙니다.</p>
+          <div class="bars" id="evBars"></div>
+        </div>
+      </div>
+
+      <div class="tablewrap" style="margin-top:14px">
+        <table id="coverTable">
+          <caption>커버리지 표 보기 — 도메인별 활동 수와 근거 수준</caption>
+          <thead><tr>
+            <th scope="col">도메인</th><th scope="col">이름</th><th scope="col">S0</th><th scope="col">S1</th>
+            <th scope="col">S2</th><th scope="col">S3</th><th scope="col">합계</th><th scope="col">평균 소요(분)</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EMA ──────────────────────────────────────────────────── -->
+  <section class="sec" id="ema">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Measurement layer</div>
+        <h2>EMA는 도메인이 아니라 계층이다</h2>
+        <p id="emaPrinciple"></p>
+      </div>
+
+      <div class="callout callout--info" style="margin-bottom:18px"><b>규칙</b> — <span id="emaNotDomain"></span></div>
+
+      <div class="cards2" id="emaTypes"></div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="font-size:15px;margin-bottom:6px">설계 규칙</h3>
+        <dl class="rules" id="emaRules"></dl>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="font-size:15px">점수 분리</h3>
+        <p class="mini__d" id="emaScoring"></p>
+        <div class="layers" id="emaLayers"></div>
+        <p class="mini__w" id="emaSmoothing"></p>
+      </div>
+
+      <div class="callout callout--crit" style="margin-top:14px"><b>고위험 처리</b> — <span id="emaRisk"></span></div>
+    </div>
+  </section>
+
+  <!-- ── 근거 ─────────────────────────────────────────────────── -->
+  <section class="sec" id="evidence">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Evidence</div>
+        <h2>검증된 근거 6종</h2>
+        <p id="refNote"></p>
+      </div>
+      <div class="tablewrap">
+        <table id="refTable">
+          <caption>DOI는 모두 웹 검색으로 확인함. 링크는 원문 DOI 해석기로 연결됩니다.</caption>
+          <thead><tr>
+            <th scope="col">Key</th><th scope="col">저자·연도</th><th scope="col">제목</th>
+            <th scope="col">출처</th><th scope="col">DOI</th><th scope="col">DB에서의 쓰임</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:14px"><b>문항 미복제</b> — <span id="notCopied"></span></div>
+      <div class="callout callout--crit" style="margin-top:10px">
+        <b>알려진 상충 근거</b> — <code>RA-EN-01</code> 낮잠 길이는 20분(수면관성 회피)과 ≥120분(야간 누적피로 회복)으로 근거가 상반됩니다. 앱에서는 사용자 선택 분기를 권장합니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 안전 ─────────────────────────────────────────────────── -->
+  <section class="sec" id="safety">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Safety &amp; privacy</div>
+        <h2>안전 모듈과 개인정보 규칙</h2>
+        <p>안전 모듈은 <b>효과가 아니라 정책</b>입니다. 위험 신호가 감지되면 일반 활동보다 항상 먼저 노출되고, 단독으로 위기를 판단하지 않습니다.</p>
+      </div>
+      <div class="cards2" id="safetyCards"></div>
+      <div class="card" style="margin-top:14px">
+        <div class="blk__t">개인정보</div>
+        <p class="blk__c" id="privacyLine"></p>
+        <p class="blk__c" style="margin-top:8px">활동 입력란에는 <b>환자 이름·병동·사건 세부</b>를 넣지 않습니다. 업무 범주와 자기 상태만 다루며, 작성자 식별 정보는 발행 시 익명화합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 데이터 ───────────────────────────────────────────────── -->
+  <section class="sec" id="data">
+    <div class="wrap">
+      <div class="sec__head">
+        <div class="sec__kicker">Data</div>
+        <h2>원본 데이터</h2>
+        <p>이 사이트는 저장소 루트의 JSON 파일을 그대로 읽어 그립니다. 파일이 바뀌면 <code>python scripts/build_data.py</code>로 번들을 다시 만들면 화면도 함께 바뀝니다.</p>
+      </div>
+      <div class="files" id="files"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__r">
+      <span id="footVer"></span>
+      <a href="https://github.com/chaejun12/bingle-logic-db">GitHub 저장소</a>
+      <a href="CHANGELOG.md">변경 이력</a>
+      <a href="README.md">README</a>
+    </div>
+    <p>비임상 웰니스 자기점검·회복 지원용 데이터입니다. 번아웃 진단·치료 기기가 아니며, 개별 마이크로 활동의 효과는 아직 검증되지 않았습니다. 근거 수준 필드는 원리의 출처를 뜻합니다.</p>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal__h">
+      <div style="flex:1">
+        <div class="act__id" id="modalId"></div>
+        <h3 id="modalTitle"></h3>
+        <div class="act__f" id="modalChips" style="margin-top:9px"></div>
+      </div>
+      <button class="icon-btn" type="button" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal__b" id="modalBody"></div>
+  </div>
+</dialog>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

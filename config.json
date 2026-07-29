@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "positioning": "비임상 웰니스 자기점검·회복 지원 도구 (진단/치료 기기 아님)",
   "P_to_domain": {
     "P0": "MT",
@@ -68,5 +68,15 @@
     "가설단계",
     "안전정책"
   ],
-  "disclaimer": "개별 마이크로 활동의 효과는 미검증. 근거수준 필드는 원리의 출처이지 활동 효과의 입증이 아님."
+  "disclaimer": "개별 마이크로 활동의 효과는 미검증. 근거수준 필드는 원리의 출처이지 활동 효과의 입증이 아님.",
+  "ema_layer": "EMA는 활동 도메인이 아니라 독립 측정 계층(ema.json 참조). S0~S3 전 구간·전 도메인 공통 적용. activities.json의 domain에 EMA를 쓰지 않음.",
+  "files": [
+    "config.json",
+    "groups.json",
+    "activities.json",
+    "activities.csv",
+    "ema.json",
+    "references.json",
+    "CHANGELOG.md"
+  ]
 }
