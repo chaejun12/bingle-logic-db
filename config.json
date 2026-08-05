@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "positioning": "비임상 웰니스 자기점검·회복 지원 도구 (진단/치료 기기 아님)",
   "P_to_domain": {
     "P0": "MT",
@@ -84,6 +84,7 @@
     "code": "EX",
     "use": "P1/P3 보조 + OFF 스케줄링",
     "place_link": "opt-in, 위치 미저장(추천 순간만)",
-    "safety": "S3/위험·야간직후 격한강도 미노출, 통증 시 중단, 건강 민감정보 미수집"
+    "safety": "S3/위험·야간직후 격한강도 미노출, 통증 시 중단, 건강 민감정보 미수집",
+    "onboarding_note": "첫 실행 시 선호 운동을 선택받아 localStorage(bingle-ex-prefs)에 저장. resolver는 P1/P3 결과에 EX 후보를 포함하며, 선호로 선택된 활동을 랭킹 최우선으로 정렬."
   }
 }

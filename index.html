@@ -29,6 +29,7 @@
       <a href="#safety">안전·개인정보</a>
       <a href="#data">데이터</a>
     </nav>
+    <button class="icon-btn" id="exPrefBtn" type="button" aria-label="선호 운동 설정" title="선호 운동 설정">♥</button>
     <button class="icon-btn" id="themeBtn" type="button" aria-label="밝은/어두운 테마 전환" title="테마 전환">◐</button>
   </div>
 </header>
@@ -120,7 +121,7 @@
 
           <div class="field">
             <div class="field__l"><label for="selTime">가용 시간</label><em><span id="timeVal">5</span>분 이하</em></div>
-            <input type="range" id="selTime" min="1" max="20" step="1" value="5">
+            <input type="range" id="selTime" min="1" max="90" step="1" value="5">
           </div>
 
           <div class="field">
@@ -339,6 +340,26 @@
       <button class="icon-btn" type="button" id="modalClose" aria-label="닫기">✕</button>
     </div>
     <div class="modal__b" id="modalBody"></div>
+  </div>
+</dialog>
+
+<dialog id="exOnboard" aria-labelledby="exOnboardTitle">
+  <div class="modal">
+    <div class="modal__h">
+      <div style="flex:1">
+        <div class="act__id">EX · 맞춤 운동</div>
+        <h3 id="exOnboardTitle">좋아하는 운동을 골라 주세요</h3>
+      </div>
+      <button class="icon-btn" type="button" id="exOnboardClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal__b">
+      <p class="blk__c">선택한 운동은 <b>P · 에너지</b> · <b>P · 효능감</b> 추천 결과 상단에 맞춤 활동으로 노출됩니다. 언제든 헤더의 ♥ 버튼으로 다시 바꿀 수 있습니다.</p>
+      <div class="exlist" id="exOnboardList"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" type="button" id="exOnboardSkip">건너뛰기</button>
+        <button class="btn btn--primary" type="button" id="exOnboardSave">저장</button>
+      </div>
+    </div>
   </div>
 </dialog>
 

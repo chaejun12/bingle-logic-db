@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
-  "count": 30,
-  "note": "EX(운동) 도메인 6종 추가. OFF 스케줄링 로직은 scheduling 키(규칙 배치+AI 문장). EMA는 여전히 독립 계층(ema.json).",
+  "version": "0.5.0",
+  "count": 35,
+  "note": "EX(운동) 도메인 11종(기존 6 + 복싱·PT·필라테스·요가·등산 5종 추가). 온보딩에서 선택한 선호 운동은 맞춤 추천에서 우선 노출됨(assets/js/app.js resolver). OFF 스케줄링 로직은 scheduling 키(규칙 배치+AI 문장). EMA는 여전히 독립 계층(ema.json).",
   "scheduling": {
     "off_block_rule": "연속 OFF를 분석해 회복 활동을 배치. 규칙이 배치를 결정하고, AI는 문장만 생성.",
     "inputs": [
@@ -1245,6 +1245,230 @@
         ],
         "expected_effect": "지지·전문 도움 자원 목록 제시(안전 정책). 특정 기관 효과·비밀보장 단정 금지.",
         "app_application": "고립·트라우마·도덕적 부담 신호 시 연결. 사용자가 선택하도록 선택지만 제시."
+      }
+    },
+    {
+      "id": "RA-EX-07",
+      "name": "복싱 40분",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C2",
+        "C3"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 40,
+      "method": "복싱 짐에서 미트치기·섀도복싱 중심 40분 세션(강도는 코치와 조율)",
+      "completion_criteria": "세션 시작/종료 체크",
+      "ema_pre": "운동 전 긴장감 0~4",
+      "ema_post": "운동 후 긴장감 0~4",
+      "not_recommended": "야간근무 직후 비추천 / S2·S3 비추천 / 통증·부상 시 비추천",
+      "evidence_level": "논문기반원리(운동-정서)",
+      "safety_note": "고강도이므로 야간 직후·고소진 시 미노출. 부상 신호 시 중단",
+      "user_facing_label": "복싱 40분",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "타격 운동의 긴장 발산·정서 개선(회복 경험). 고강도 유산소·근력 복합 운동의 스트레스 완화 효과 일반화.",
+        "app_application": "OFF 옵션. 짐 위치는 추천 순간에만 사용하고 저장하지 않음(opt-in). 야간 직후엔 미노출."
+      }
+    },
+    {
+      "id": "RA-EX-08",
+      "name": "PT 50분(1:1)",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 50,
+      "method": "트레이너와 1:1 근력 세션 50분. 성취 기록으로 효능감 연계",
+      "completion_criteria": "세션 시작/종료 체크",
+      "ema_pre": "운동 전 컨디션 0~4",
+      "ema_post": "운동 후 성취감 0~4",
+      "not_recommended": "야간근무 직후 비추천 / S2·S3 비추천 / 통증·부상 시 비추천",
+      "evidence_level": "논문기반원리(mastery 회복경험)",
+      "safety_note": "중강도~고강도. 야간 직후·고소진 시 미노출. 부상 신호 시 중단",
+      "user_facing_label": "PT 50분(1:1)",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "1:1 지도 하 근력운동의 mastery(성취) 경험이 효능감 자원 강화(회복경험 연계).",
+        "app_application": "OFF 옵션, S0~S1에서만. P3(효능감) 그룹에 가점."
+      }
+    },
+    {
+      "id": "RA-EX-09",
+      "name": "필라테스 45분",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C2",
+        "C3"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF",
+        "AFTER_SHIFT"
+      ],
+      "duration_min": 45,
+      "method": "기구 또는 매트 필라테스 그룹 수업 45분. 코어·자세 교정 중심",
+      "completion_criteria": "수업 시작/종료 체크",
+      "ema_pre": "운동 전 몸 상태 0~4",
+      "ema_post": "운동 후 몸 상태 0~4",
+      "not_recommended": "S3 비추천 / 통증·부상 부위 있으면 해당 동작 제외",
+      "evidence_level": "논문기반원리(신체활동-정서)",
+      "safety_note": "저-중강도. 통증 발생 시 즉시 중단 안내",
+      "user_facing_label": "필라테스 45분",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "저-중강도 신체활동의 긴장 완화·자세 개선 체감이 기분 개선으로 이어짐(회복 경험 매개).",
+        "app_application": "OFF·근무 후 옵션. 스튜디오 위치는 추천 순간에만 사용."
+      }
+    },
+    {
+      "id": "RA-EX-10",
+      "name": "요가 30분",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3",
+        "C4"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF",
+        "AFTER_SHIFT",
+        "AFTER_N"
+      ],
+      "duration_min": 30,
+      "method": "이완 중심 하타/빈야사 요가 30분(강도는 자기 페이스)",
+      "completion_criteria": "수업/루틴 종료 체크",
+      "ema_pre": "지금 긴장감 0~4",
+      "ema_post": "요가 후 긴장감 0~4",
+      "not_recommended": "없음(강도는 자기 페이스로 조절)",
+      "evidence_level": "논문기반원리(운동-이완)",
+      "safety_note": "저강도이므로 야간 직후에도 이완 목적 노출 가능. 통증 시 중단",
+      "user_facing_label": "요가 30분",
+      "place_link": false,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "저강도 이완 중심 운동의 긴장·정서 개선 효과(회복 경험 매개 일반화).",
+        "app_application": "야간 직후 포함 넓은 근무 상황에서 저강도 이완 옵션으로 노출."
+      }
+    },
+    {
+      "id": "RA-EX-11",
+      "name": "동네 뒷산 등산 60분",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C2",
+        "C3"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 60,
+      "method": "집 근처 낮은 산·둘레길 왕복 약 60분. 무리한 목표 설정 금지",
+      "completion_criteria": "산행 시작/종료 체크",
+      "ema_pre": "등산 전 기분 0~4",
+      "ema_post": "등산 후 기분 0~4",
+      "not_recommended": "야간근무 직후 비추천 / S2·S3 비추천 / 무릎·관절 이슈 자가 인지 시 비추천",
+      "evidence_level": "논문기반원리(신체활동-기분)",
+      "safety_note": "장시간 신체활동. 날씨·안전 고려, 야간 직후·고소진 미노출",
+      "user_facing_label": "동네 뒷산 등산 60분",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "자연 노출을 동반한 유산소 활동의 기분 개선·심리적 분리 촉진(가설+원리).",
+        "app_application": "OFF 옵션. 등산로 위치는 추천 순간에만 사용하고 저장하지 않음(opt-in)."
       }
     }
   ]

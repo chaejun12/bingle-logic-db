@@ -249,6 +249,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .check { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
 .check input { accent-color: var(--st-critical); width: 16px; height: 16px; }
 
+.exlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 16px; }
+.exlist .check { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; }
+.exlist .check input { accent-color: var(--accent); }
+
 .sim__group {
   border: 1px solid var(--line); border-left: 3px solid var(--accent);
   background: var(--accent-wash); border-radius: var(--radius-sm); padding: 15px 17px; margin-bottom: 16px;

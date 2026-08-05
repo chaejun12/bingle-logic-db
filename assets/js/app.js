@@ -361,11 +361,15 @@
     return a.burden_affinity.indexOf('ALL') >= 0 || a.burden_affinity.indexOf(state.C) >= 0;
   }
 
-  /* rank(pool, prefs, completion, recency) — 이 사이트에는 사용자 이력이 없으므로
-     결정적 대체 규칙을 씁니다: 부담(C) 정확 일치 → S 구간이 좁을수록(전용일수록)
-     → 소요 시간이 짧을수록 → ID 순. 실제 앱에서는 선호·완료율·최근성이 들어갑니다. */
+  /* rank(pool, prefs, completion, recency) — 온보딩에서 고른 선호 운동(EX)이 있으면 최우선,
+     그 다음은 결정적 대체 규칙: 부담(C) 정확 일치 → S 구간이 좁을수록(전용일수록)
+     → 소요 시간이 짧을수록 → ID 순. 실제 앱에서는 완료율·최근성도 들어갑니다. */
   function rank(pool) {
+    var prefs = getExPrefs();
     return pool.slice().sort(function (x, y) {
+      var px = prefs.indexOf(x.id) >= 0 ? 0 : 1;
+      var py = prefs.indexOf(y.id) >= 0 ? 0 : 1;
+      if (px !== py) return px - py;
       var cx = x.burden_affinity[0] === state.C ? 0 : 1;
       var cy = y.burden_affinity[0] === state.C ? 0 : 1;
       if (cx !== cy) return cx - cy;
@@ -411,6 +415,12 @@
       ACTS.filter(function (a) { return domains.indexOf(a.domain) >= 0; }).length));
 
     var pool = ACTS.filter(function (a) { return domains.indexOf(a.domain) >= 0; });
+
+    if (!isP6 && (domains.indexOf('EN') >= 0 || domains.indexOf('MS') >= 0)) {
+      pool = pool.concat(ACTS.filter(function (a) { return a.domain === 'EX'; }));
+      trace.push(traceRow('EX 보조 도메인 후보 추가', 'P1/P3 → 운동 도메인 포함(config.exercise_domain)', pool.length));
+    }
+
     pool = pool.filter(function (a) { return a.severity_bands.indexOf(state.S) >= 0; });
     trace.push(traceRow('정도 필터', 'severity_bands ∋ ' + state.S, pool.length));
 
@@ -676,10 +686,10 @@
     var desc = {
       'config.json': '해석 설정 — P→도메인, S→용량, C→방법, 라우팅 의사코드',
       'groups.json': '정도 × 증상 28그룹 지도와 표시 문구',
-      'activities.json': '회복 활동 24종 + 활동별 evidence 블록',
+      'activities.json': '회복 활동 ' + ACTS.length + '종 + 활동별 evidence 블록',
       'activities.csv': '활동 모듈 표 버전 (스프레드시트용)',
       'ema.json': 'EMA 독립 측정 계층 정의',
-      'references.json': 'DOI 검증 완료된 근거 6종',
+      'references.json': 'DOI 검증 완료된 근거 ' + REFS.references.length + '종',
       'CHANGELOG.md': '버전별 변경 이력',
       'README.md': '데이터 구성과 사용 규칙'
     };
@@ -689,6 +699,60 @@
         return '<a class="file" href="' + esc(f) + '" download><div><div class="file__n">' + esc(f) + '</div>' +
           '<div class="file__d">' + esc(desc[f] || '') + '</div></div></a>';
       }).join('');
+  }
+
+  // ── EX(운동) 선호 온보딩 ─────────────────────────────────────────
+  var EX_PREF_KEY = 'bingle-ex-prefs';
+  var EX_PREF_SEEN_KEY = 'bingle-ex-prefs-seen';
+
+  function getExPrefs() {
+    try {
+      var raw = localStorage.getItem(EX_PREF_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) { return []; }
+  }
+  function setExPrefs(ids) {
+    try { localStorage.setItem(EX_PREF_KEY, JSON.stringify(ids)); } catch (e) { /* private mode */ }
+  }
+
+  var exOnboard = $('#exOnboard');
+  function renderExOnboardList() {
+    var prefs = getExPrefs();
+    var exActs = ACTS.filter(function (a) { return a.domain === 'EX'; });
+    $('#exOnboardList').innerHTML = exActs.map(function (a) {
+      var checked = prefs.indexOf(a.id) >= 0 ? ' checked' : '';
+      return '<label class="check"><input type="checkbox" value="' + esc(a.id) + '"' + checked + '> ' +
+        esc(a.user_facing_label) + '</label>';
+    }).join('');
+  }
+  function openExOnboard() {
+    renderExOnboardList();
+    if (typeof exOnboard.showModal === 'function') exOnboard.showModal(); else exOnboard.setAttribute('open', '');
+  }
+  function closeExOnboard() {
+    if (typeof exOnboard.close === 'function') exOnboard.close(); else exOnboard.removeAttribute('open');
+  }
+  function markExOnboardSeen() {
+    try { localStorage.setItem(EX_PREF_SEEN_KEY, '1'); } catch (e) { /* private mode */ }
+  }
+
+  $('#exOnboardSave').addEventListener('click', function () {
+    var ids = $$('input', $('#exOnboardList')).filter(function (i) { return i.checked; })
+      .map(function (i) { return i.value; });
+    setExPrefs(ids);
+    markExOnboardSeen();
+    closeExOnboard();
+    runSim();
+  });
+  $('#exOnboardSkip').addEventListener('click', function () { markExOnboardSeen(); closeExOnboard(); });
+  $('#exOnboardClose').addEventListener('click', closeExOnboard);
+  exOnboard.addEventListener('click', function (e) { if (e.target === exOnboard) closeExOnboard(); });
+  $('#exPrefBtn').addEventListener('click', openExOnboard);
+
+  function maybeShowExOnboard() {
+    var seen = null;
+    try { seen = localStorage.getItem(EX_PREF_SEEN_KEY); } catch (e) { /* private mode */ }
+    if (!seen) openExOnboard();
   }
 
   // ── 스크롤 스파이 ────────────────────────────────────────────────
@@ -723,6 +787,7 @@
   initRefs();
   initFiles();
   initSpy();
+  maybeShowExOnboard();
 
   } // boot
 })();
