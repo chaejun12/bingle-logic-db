@@ -38,9 +38,10 @@
     MS: { ko: '성취·통제', en: 'Mastery', desc: '작은 성취와 통제감으로 효능감을 회복하는 활동' },
     CG: { ko: '인지 부하', en: 'Cognitive', desc: '머릿속 부하를 덜고 주의를 보호하는 활동' },
     EM: { ko: '정서 조절', en: 'Emotion', desc: '감정을 명명하고 긴장을 낮추는 활동' },
-    SF: { ko: '안전', en: 'Safety', desc: '위기 신호 시 일반 활동 대신 노출되는 안내(정책)' }
+    SF: { ko: '안전', en: 'Safety', desc: '위기 신호 시 일반 활동 대신 노출되는 안내(정책)' },
+    EX: { ko: '운동', en: 'Exercise', desc: 'P1(에너지)·P3(효능감) 회복 및 OFF 스케줄링에 쓰는 보조 활동' }
   };
-  var DOMAIN_ORDER = ['MT', 'EN', 'CN', 'MS', 'CG', 'EM', 'SF'];
+  var DOMAIN_ORDER = ['MT', 'EN', 'CN', 'MS', 'CG', 'EM', 'SF', 'EX'];
 
   var SHIFTS = {
     ANY: '무관 / 아무 때나',
