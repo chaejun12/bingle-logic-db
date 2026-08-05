@@ -1,7 +1,40 @@
 {
-  "version": "0.3.0",
-  "count": 24,
-  "note": "각 활동에 evidence 블록(references+expected_effect+app_application) 추가. evidence_level은 원리의 근거 수준이며 활동 효과 입증이 아님.",
+  "version": "0.4.0",
+  "count": 30,
+  "note": "EX(운동) 도메인 6종 추가. OFF 스케줄링 로직은 scheduling 키(규칙 배치+AI 문장). EMA는 여전히 독립 계층(ema.json).",
+  "scheduling": {
+    "off_block_rule": "연속 OFF를 분석해 회복 활동을 배치. 규칙이 배치를 결정하고, AI는 문장만 생성.",
+    "inputs": [
+      "연속 OFF 일수",
+      "직전 근무 유형(N여부)",
+      "S(소진 정도)",
+      "P(주요 증상)",
+      "최근 활동 수행률"
+    ],
+    "logic_by_severity": {
+      "S0_S1": {
+        "off_day1": "가벼운 활동 가능(EX-01/EX-02) 또는 휴식 선택",
+        "off_day2": "운동 슬롯(EX-03 등)"
+      },
+      "S2": {
+        "off_day1": "휴식·수면 회복 우선(EN-01/EN-02), 격한 운동 미배치",
+        "off_day2": "가벼운~저강도 운동(EX-01/EX-03 저강도)"
+      },
+      "S3": {
+        "off_day1": "휴식·수면 우선",
+        "off_day2": "휴식 우선, 운동 강권 금지(원하면 EX-06만)"
+      }
+    },
+    "hard_constraints": [
+      "직전이 N(야간)근무면 OFF 1일차는 수면 회복 우선, 격한 운동(EX-03중강도/04/05) 비노출",
+      "S3/위험신호면 전 일자 휴식 우선, 운동은 스킵 가능한 저강도만",
+      "통증·부상 신호 입력 시 해당 운동 비노출 + 중단 안내",
+      "건강 민감정보는 저장하지 않음, 위치는 추천 순간에만 사용(opt-in)"
+    ],
+    "determinism": "위 배치는 규칙(결정론). 동일 입력=동일 배치.",
+    "ai_role": "확정된 배치를 '내일은 몸을 좀 움직여보는 건 어때요?'처럼 표현만. 배치 자체·강도·안전판단은 AI가 하지 않음.",
+    "pseudocode": "schedule_off(off_days, prev_shift, S, P, hist): plan=[]; for d in off_days: if S in [S3] or risk: plan.append(REST if d==0 else REST_or(EX-06)); elif S==S2: plan.append(RECOVER(EN) if d==0 else LIGHT_EX); else: plan.append(LIGHT_EX_or_REST if d==0 else EX_by_P); if prev_shift==N and d==0: force REST/sleep, hide vigorous; return plan"
+  },
   "activities": [
     {
       "id": "RA-MT-01",
@@ -109,7 +142,7 @@
         "references": [
           {
             "key": "NAP_NIGHT",
-            "cite": "Short 20-min nap during simulated night shift mitigates sleepiness without sleep inertia. (2023) PubMed 36703614.",
+            "cite": "(simulated night-shift nap study) (2023). 20-min nap during night shift mitigates sleepiness without sleep inertia. PubMed.",
             "doi": "PMID:36703614"
           },
           {
@@ -153,7 +186,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           }
         ],
@@ -189,7 +222,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           }
         ],
@@ -226,7 +259,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           },
           {
@@ -423,7 +456,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           },
           {
@@ -465,7 +498,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           }
         ],
@@ -502,7 +535,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           },
           {
@@ -628,7 +661,7 @@
           },
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           }
         ],
@@ -745,7 +778,7 @@
         "references": [
           {
             "key": "AFFECT",
-            "cite": "Lieberman, M. D., et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421-428.",
+            "cite": "Lieberman, M. D., et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity. Psychological Science, 18(5), 421-428.",
             "doi": "10.1111/j.1467-9280.2007.01916.x"
           }
         ],
@@ -783,7 +816,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           }
         ],
@@ -820,12 +853,12 @@
         "references": [
           {
             "key": "AFFECT",
-            "cite": "Lieberman, M. D., et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity in response to affective stimuli. Psychological Science, 18(5), 421-428.",
+            "cite": "Lieberman, M. D., et al. (2007). Putting feelings into words: Affect labeling disrupts amygdala activity. Psychological Science, 18(5), 421-428.",
             "doi": "10.1111/j.1467-9280.2007.01916.x"
           },
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           }
         ],
@@ -862,7 +895,7 @@
         "references": [
           {
             "key": "DETACH",
-            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire: Development and validation of a measure for assessing recuperation and unwinding from work. Journal of Occupational Health Psychology, 12(3), 204-221.",
+            "cite": "Sonnentag, S., & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204-221.",
             "doi": "10.1037/1076-8998.12.3.204"
           },
           {
@@ -873,6 +906,271 @@
         ],
         "expected_effect": "고동요 상태의 1분 안정 호흡. 저강도 안정화(원리 기반).",
         "app_application": "S3 노출. 심한 동요 지속 시 안전카드 연결."
+      }
+    },
+    {
+      "id": "RA-EX-01",
+      "name": "5분 스트레칭",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "AFTER_SHIFT",
+        "OFF"
+      ],
+      "duration_min": 5,
+      "method": "목·어깨·하체 위주 가벼운 스트레칭 5분",
+      "completion_criteria": "타이머 종료",
+      "ema_pre": "지금 몸의 뻐근함 0~4",
+      "ema_post": "스트레칭 후 뻐근함 0~4",
+      "not_recommended": "통증·부상 부위 있으면 해당 동작 제외",
+      "evidence_level": "논문기반원리(신체활동-정서)",
+      "safety_note": "통증 발생 시 즉시 중단 안내",
+      "user_facing_label": "5분 스트레칭",
+      "place_link": false,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_BURNOUT",
+            "cite": "Naczenski, L. M., et al. (JOH review) (2017). Systematic review of the association between physical activity and burnout. Journal of Occupational Health, 59(6).",
+            "doi": "10.1539/joh.17-0050-RA"
+          }
+        ],
+        "expected_effect": "가벼운 신체활동으로 신체 긴장 완화·기분 개선(회복 경험). Feuerhahn et al.(2014) day-level 근거.",
+        "app_application": "OFF 1일차 저강도 옵션 또는 근무 후. 건강정보 입력 없이 '통증 부위만 제외' 선택."
+      }
+    },
+    {
+      "id": "RA-EX-02",
+      "name": "동네 20분 산책",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3",
+        "C2"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 20,
+      "method": "집 근처를 20분 걷기(가능하면 초록 공간). 걸음 수 목표 강요 안 함",
+      "completion_criteria": "산책 시작/종료 체크",
+      "ema_pre": "산책 전 기분 0~4",
+      "ema_post": "산책 후 기분 0~4",
+      "not_recommended": "야간근무 직후 수면 우선 시 비추천",
+      "evidence_level": "논문기반원리(신체활동-기분)",
+      "safety_note": "무리한 목표 설정 금지, 날씨·안전 고려",
+      "user_facing_label": "동네 20분 산책",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "가벼운 유산소·자연 노출로 기분 개선 및 심리적 분리 촉진(가설+원리).",
+        "app_application": "OFF일 노출. 위치는 추천 순간에만 사용하고 저장하지 않음(opt-in)."
+      }
+    },
+    {
+      "id": "RA-EX-03",
+      "name": "20분 홈트(저-중강도)",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1",
+        "S2"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF",
+        "AFTER_SHIFT"
+      ],
+      "duration_min": 20,
+      "method": "앱 내 저-중강도 홈트 루틴 20분(선택한 강도). 세트/횟수 자율",
+      "completion_criteria": "루틴 완료 체크",
+      "ema_pre": "운동 전 활력 0~4",
+      "ema_post": "운동 후 활력 0~4",
+      "not_recommended": "야간근무 직후 격한 강도 비추천 / S3 비추천",
+      "evidence_level": "논문기반원리(운동-정서)",
+      "safety_note": "강도는 사용자 선택, 통증 시 중단. 야간 직후엔 저강도만 제안",
+      "user_facing_label": "20분 홈트(저-중강도)",
+      "place_link": false,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_BURNOUT",
+            "cite": "Naczenski, L. M., et al. (JOH review) (2017). Systematic review of the association between physical activity and burnout. Journal of Occupational Health, 59(6).",
+            "doi": "10.1539/joh.17-0050-RA"
+          }
+        ],
+        "expected_effect": "규칙적 신체활동이 활력·기분에 긍정적(효과는 개인차, 번아웃 감소는 비결정적).",
+        "app_application": "OFF 2일차 기본 운동 슬롯. 야간 직후면 강도 옵션에서 '격한' 자동 숨김."
+      }
+    },
+    {
+      "id": "RA-EX-04",
+      "name": "근력 20분(중강도)",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C2"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 20,
+      "method": "중강도 근력 루틴 20분. 성취 기록으로 효능감 연계",
+      "completion_criteria": "루틴 완료 체크",
+      "ema_pre": "운동 전 컨디션 0~4",
+      "ema_post": "운동 후 성취감 0~4",
+      "not_recommended": "야간근무 직후 비추천 / S3 비추천 / 통증·부상 시 비추천",
+      "evidence_level": "논문기반원리(mastery 회복경험)",
+      "safety_note": "중강도이므로 야간 직후·고소진 시 미노출. 부상 신호 시 중단",
+      "user_facing_label": "근력 20분(중강도)",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "근력운동의 mastery(성취) 경험이 효능감 자원 강화(Sonnentag 회복경험 연계).",
+        "app_application": "OFF 2일차, S0~S2에서만. P3(효능감) 그룹에 가점."
+      }
+    },
+    {
+      "id": "RA-EX-05",
+      "name": "러닝/조깅 연동(중강도)",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C3",
+        "C2"
+      ],
+      "severity_bands": [
+        "S0",
+        "S1"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "OFF"
+      ],
+      "duration_min": 30,
+      "method": "근처 러닝 코스 추천 + 30분 조깅(자기 페이스). 장소는 opt-in",
+      "completion_criteria": "러닝 시작/종료 체크",
+      "ema_pre": "러닝 전 기분 0~4",
+      "ema_post": "러닝 후 기분 0~4",
+      "not_recommended": "야간근무 직후 비추천 / S3 비추천 / 심혈관·관절 이슈 자가 인지 시 비추천",
+      "evidence_level": "논문기반원리(유산소-정서)",
+      "safety_note": "중강도. 야간 직후·고소진 미노출. 위치는 순간 사용·미저장",
+      "user_facing_label": "러닝/조깅 연동(중강도)",
+      "place_link": true,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_HCW",
+            "cite": "Mincarone, P., et al. (2024). Association between physical activity and the risk of burnout in health care workers: systematic review. JMIR Public Health Surveill, 10:e49772.",
+            "doi": "10.2196/49772"
+          }
+        ],
+        "expected_effect": "유산소 운동의 정서 개선·수면 질 향상(스트레스·수면엔 일관된 근거).",
+        "app_application": "OFF 2일차 옵션. 러닝코스는 지도 API 훅으로 연결(opt-in), 건강 자가체크는 최소화."
+      }
+    },
+    {
+      "id": "RA-EX-06",
+      "name": "1분 자리 스트레칭",
+      "domain": "EX",
+      "target_symptom": "P1",
+      "burden_affinity": [
+        "C1",
+        "C4"
+      ],
+      "severity_bands": [
+        "S3"
+      ],
+      "moral_load": false,
+      "shift_conditions": [
+        "ANY"
+      ],
+      "duration_min": 1,
+      "method": "앉은 채 목·어깨만 1분 풀기. 힘들면 스킵",
+      "completion_criteria": "타이머 종료",
+      "ema_pre": "지금 몸 뻐근함 0~4",
+      "ema_post": "조금 풀림 0~4",
+      "not_recommended": "없음(강제 금지)",
+      "evidence_level": "가설단계",
+      "safety_note": "고소진 시 운동 대신 휴식이 우선. 이것도 스킵 허용",
+      "user_facing_label": "1분 자리 스트레칭",
+      "place_link": false,
+      "evidence": {
+        "references": [
+          {
+            "key": "EX_RECOVERY",
+            "cite": "Feuerhahn, N., Sonnentag, S., & Woll, A. (2014). Exercise after work, psychological mediators, and affect: A day-level study. European Journal of Work and Organizational Psychology, 23(1), 62-79.",
+            "doi": "10.1080/1359432X.2012.709965"
+          },
+          {
+            "key": "EX_BURNOUT",
+            "cite": "Naczenski, L. M., et al. (JOH review) (2017). Systematic review of the association between physical activity and burnout. Journal of Occupational Health, 59(6).",
+            "doi": "10.1539/joh.17-0050-RA"
+          }
+        ],
+        "expected_effect": "고소진 상태의 최소 신체활동. 효과보다 이탈 방지·안전 목적",
+        "app_application": "S3에서만 노출. 스케줄러가 휴식 우선으로 판단하면 미노출."
       }
     },
     {
